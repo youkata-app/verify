@@ -1,0 +1,87 @@
+{
+  "name": "Youkata",
+  "updatedAt": "2026-12-31",
+  "officialWebsites": [
+    {
+      "label": "GitHub Pages (Primary)",
+      "url": "https://youkata-app.github.io",
+      "host": "youkata-app.github.io",
+      "badge": "Primary",
+      "description": "Main official documentation, FAQ, changelogs, and download hub."
+    },
+    {
+      "label": "Cloudflare Pages Mirror",
+      "url": "https://youkata.pages.dev",
+      "host": "youkata.pages.dev",
+      "badge": "Mirror",
+      "description": "Fast global edge mirror of the official Youkata website."
+    },
+    {
+      "label": "Vercel Mirror",
+      "url": "https://youkata.vercel.app",
+      "host": "youkata.vercel.app",
+      "badge": "Mirror",
+      "description": "Backup mirror of the official Youkata website."
+    },
+    {
+      "label": "Domain Verification Portal",
+      "url": "https://youkata.netlify.app",
+      "host": "youkata.netlify.app",
+      "badge": "Verify",
+      "description": "This trusted-domains verification hub hosted on Netlify."
+    }
+  ],
+  "officialDownloads": [
+    {
+      "label": "Stable Releases (GitHub)",
+      "url": "https://github.com/demisenode/rc-store/releases",
+      "host": "github.com",
+      "pathPrefix": "/demisenode/rc-store",
+      "badge": "Stable",
+      "description": "Official Android APK and Windows x64 installer releases."
+    },
+    {
+      "label": "Stable Mirror (GitLab)",
+      "url": "https://gitlab.com/jitendhull/rc-store/-/releases",
+      "host": "gitlab.com",
+      "pathPrefix": "/jitendhull/rc-store",
+      "badge": "Mirror",
+      "description": "Primary Android APK mirror and update feed."
+    },
+    {
+      "label": "Stable Mirror (Forgejo)",
+      "url": "https://git.jitendhull.qzz.io/jitendhull/rc-store/releases",
+      "host": "git.jitendhull.qzz.io",
+      "pathPrefix": "/jitendhull/rc-store",
+      "badge": "Backup",
+      "description": "Failover Android APK mirror if GitHub or GitLab is unreachable."
+    },
+    {
+      "label": "Beta / Developer Builds (GitHub)",
+      "url": "https://github.com/demisenode/developer-builds/releases",
+      "host": "github.com",
+      "pathPrefix": "/demisenode/developer-builds",
+      "badge": "Beta",
+      "description": "Pre-release Android, Windows x64, and ARM64 builds (Setup & Portable)."
+    }
+  ],
+  "officialCommunity": [
+    {
+      "label": "GitHub Organization",
+      "url": "https://github.com/youkata-app",
+      "host": "github.com",
+      "pathPrefix": "/youkata-app",
+      "badge": "Org",
+      "description": "Official Youkata organization profile and website repositories."
+    },
+    {
+      "label": "Discord Server",
+      "url": "https://discord.gg/hcpskm2aWm",
+      "host": "discord.gg",
+      "pathPrefix": "/hcpskm2aWm",
+      "badge": "Community",
+      "description": "Announcements, bug reports, device testing feedback, and support."
+    }
+  ],
+  "contactEmail": "jitendhull@proton.me"
+}
