@@ -3,35 +3,46 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Youkata — Official Domains &amp; Verification Hub</title>
+    <title>Youkata — Official Domains</title>
     <meta
       name="description"
-      content="Verify official Youkata websites, download mirrors, GitHub repositories, and Discord server. Protect yourself from fake clones and phishing links."
+      content="Verify official Youkata websites, download mirrors, GitHub repositories, and Discord server."
     />
-    <meta name="theme-color" content="#141210" />
+    <meta name="theme-color" content="#0a0a0c" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Youkata — Official Domains &amp; Verification" />
+    <meta property="og:title" content="Youkata — Official Domains" />
     <meta
       property="og:description"
-      content="Official list of trusted Youkata websites, release mirrors, and community links."
+      content="Official registry of verified Youkata websites, download mirrors, and community links."
     />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div class="ambient" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <img src="/logo.svg" width="24" height="24" alt="" class="brand-mark" />
+          <span>Youkata</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#websites">Websites</a>
+          <a href="#downloads">Downloads</a>
+          <a href="https://discord.gg/hcpskm2aWm" target="_blank" rel="noopener noreferrer">Discord</a>
+        </nav>
+      </div>
+    </header>
 
     <main class="shell">
-      <header class="hero">
-        <img src="/logo.svg" width="64" height="64" alt="Youkata logo" class="logo" />
-        <span class="eyebrow">
-          <span class="dot" aria-hidden="true"></span>
-          Official Domain Registry
-        </span>
-        <h1>Verify <span>Youkata</span> Links</h1>
-        <p class="subtitle">
-          Only trust the websites, download mirrors, and community links listed below. Bookmark
-          this page to avoid fake clones or tampered downloads.
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>Domain registry · updated <time id="updated-at">2026-12-31</time></span>
+        </p>
+        <h1 id="hero-title">Verify before you open.</h1>
+        <p class="lead">
+          Only the domains, release mirrors, and community links listed here belong to Youkata.
+          Paste any link below to check it against the official list.
         </p>
 
         <form id="checker-form" class="checker" novalidate>
@@ -42,85 +53,78 @@
             inputmode="url"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Paste a URL or domain (e.g. youkata.pages.dev)"
+            placeholder="youkata-app.github.io or paste full URL"
           />
-          <button type="submit" class="btn-primary">Verify</button>
+          <button type="submit" class="btn-verify">Check link</button>
         </form>
         <div id="checker-result" class="checker-result" role="status" aria-live="polite" hidden></div>
-      </header>
-
-      <section class="section" aria-labelledby="websites-heading">
-        <div class="section-head">
-          <h2 id="websites-heading">Official Websites</h2>
-          <button id="recheck-btn" type="button" class="btn-ghost">Re-check status</button>
-        </div>
-        <div id="websites-grid" class="grid"></div>
       </section>
 
-      <section class="section" aria-labelledby="downloads-heading">
-        <div class="section-head">
-          <h2 id="downloads-heading">Official Download &amp; Release Mirrors</h2>
-          <span class="section-note">Always verify before installing</span>
+      <section id="websites" class="group" aria-labelledby="websites-heading">
+        <div class="group-head">
+          <h2 id="websites-heading">Websites</h2>
+          <button id="recheck-btn" type="button" class="btn-text">Re-check status</button>
         </div>
-        <div id="downloads-grid" class="grid"></div>
+        <div id="websites-list" class="list" role="list"></div>
       </section>
 
-      <section class="section" aria-labelledby="community-heading">
-        <div class="section-head">
-          <h2 id="community-heading">Community &amp; Organization</h2>
+      <section id="downloads" class="group" aria-labelledby="downloads-heading">
+        <div class="group-head">
+          <h2 id="downloads-heading">Download Mirrors</h2>
+          <span class="group-meta">Latest release only</span>
         </div>
-        <div id="community-grid" class="grid grid-2"></div>
+        <div id="downloads-list" class="list" role="list"></div>
       </section>
 
-      <section class="safety" aria-labelledby="safety-heading">
-        <h2 id="safety-heading">How to Stay Safe</h2>
-        <ul>
-          <li>
-            <strong>Check the exact spelling</strong> of every hostname before downloading an APK or
-            Windows installer.
-          </li>
-          <li>
-            <strong>No Play Store / paid ad sites:</strong> Any other domain claiming to be Youkata
-            should be treated as unofficial.
-          </li>
-          <li>
-            <strong>Account safety:</strong> Youkata never asks for passwords. Tracking connects
-            only through official OAuth flows (Trakt, AniList, MyAnimeList).
-          </li>
-          <li>
-            <strong>Machine-readable list:</strong> Developers and bots can fetch
-            <a href="/domains.json"><code>/domains.json</code></a>.
-          </li>
-        </ul>
+      <section id="community" class="group" aria-labelledby="community-heading">
+        <div class="group-head">
+          <h2 id="community-heading">Community &amp; Org</h2>
+        </div>
+        <div id="community-list" class="list" role="list"></div>
+      </section>
+
+      <section class="notes" aria-labelledby="safety-heading">
+        <h2 id="safety-heading" class="sr-only">Safety notes</h2>
+        <div class="note-item">
+          <h3>Exact hostname</h3>
+          <p>Look-alike domains and extra subdomains are unofficial. Compare character by character.</p>
+        </div>
+        <div class="note-item">
+          <h3>No passwords</h3>
+          <p>Youkata never asks for your password. Sync uses official OAuth flows only.</p>
+        </div>
+        <div class="note-item">
+          <h3>JSON feed</h3>
+          <p>
+            Automated checks can read
+            <a href="/domains.json"><code>/domains.json</code></a>
+            with CORS enabled.
+          </p>
+        </div>
       </section>
 
       <footer class="footer">
-        <p>
-          Youkata does <strong>not</strong> host, store, or distribute any media files. Youkata uses
-          Trakt but is not endorsed or certified by Trakt.
+        <p class="footer-note">
+          Youkata does not host or store media files. Youkata uses Trakt but is not endorsed or
+          certified by Trakt.
         </p>
-        <p class="footer-links">
+        <div class="footer-links">
           <a href="https://youkata-app.github.io" target="_blank" rel="noopener noreferrer">Website</a>
-          <span>·</span>
           <a href="https://youkata-app.github.io/download/" target="_blank" rel="noopener noreferrer">Download</a>
-          <span>·</span>
           <a href="https://youkata-app.github.io/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>
-          <span>·</span>
           <a href="https://discord.gg/hcpskm2aWm" target="_blank" rel="noopener noreferrer">Discord</a>
-          <span>·</span>
           <a href="mailto:youkata.likewise192@passinbox.com">Contact</a>
-        </p>
-        <p class="copyright">Last updated <span id="updated-at">2026-12-31</span> · © 2026 Youkata</p>
+        </div>
       </footer>
     </main>
 
     <noscript>
       <div class="shell noscript-box">
-        <strong>Official Youkata links:</strong>
+        Official Youkata domains:
         <a href="https://youkata-app.github.io">youkata-app.github.io</a> ·
         <a href="https://youkata.pages.dev">youkata.pages.dev</a> ·
         <a href="https://youkata.vercel.app">youkata.vercel.app</a> ·
-        <a href="https://github.com/demisenode/rc-store/releases">github.com/demisenode/rc-store</a> ·
+        <a href="https://github.com/demisenode/rc-store/releases/latest">github.com/demisenode/rc-store</a> ·
         <a href="https://discord.gg/hcpskm2aWm">discord.gg/hcpskm2aWm</a>
       </div>
     </noscript>
