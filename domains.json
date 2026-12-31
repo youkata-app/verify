@@ -33,15 +33,15 @@
   ],
   "officialDownloads": [
     {
-      "label": "Stable Releases (GitHub)",
-      "url": "https://github.com/demisenode/rc-store/releases",
+      "label": "Latest Release (GitHub)",
+      "url": "https://github.com/demisenode/rc-store/releases/latest",
       "host": "github.com",
       "pathPrefix": "/demisenode/rc-store",
-      "badge": "Stable",
-      "description": "Official Android APK and Windows x64 installer releases."
+      "badge": "Latest",
+      "description": "Official Android APK and Windows x64 installer release."
     },
     {
-      "label": "Stable Mirror (GitLab)",
+      "label": "Mirror (GitLab)",
       "url": "https://gitlab.com/jitendhull/rc-store/-/releases",
       "host": "gitlab.com",
       "pathPrefix": "/jitendhull/rc-store",
@@ -49,20 +49,12 @@
       "description": "Primary Android APK mirror and update feed."
     },
     {
-      "label": "Stable Mirror (Forgejo)",
+      "label": "Mirror (Forgejo)",
       "url": "https://git.jitendhull.qzz.io/jitendhull/rc-store/releases",
       "host": "git.jitendhull.qzz.io",
       "pathPrefix": "/jitendhull/rc-store",
       "badge": "Backup",
       "description": "Failover Android APK mirror if GitHub or GitLab is unreachable."
-    },
-    {
-      "label": "Beta / Developer Builds (GitHub)",
-      "url": "https://github.com/demisenode/developer-builds/releases",
-      "host": "github.com",
-      "pathPrefix": "/demisenode/developer-builds",
-      "badge": "Beta",
-      "description": "Pre-release Android, Windows x64, and ARM64 builds (Setup & Portable)."
     }
   ],
   "officialCommunity": [

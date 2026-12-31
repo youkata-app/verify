@@ -6,7 +6,7 @@ Static zero-build verification portal for [github.com/youkata-app](https://githu
 
 - Interactive URL/domain checker against the exact official allowlist (`domains.json`)
 - Live reachability status checks for all official Youkata website mirrors
-- Official download mirrors (`github.com/demisenode/rc-store`, `gitlab.com/jitendhull/rc-store`, `git.jitendhull.qzz.io/jitendhull/rc-store`, `github.com/demisenode/developer-builds`)
+- Official download mirrors (`github.com/demisenode/rc-store`, `gitlab.com/jitendhull/rc-store`, `git.jitendhull.qzz.io/jitendhull/rc-store`)
 - Official GitHub organization and Discord server links
 - Anti-phishing guidance and Trakt attribution notice
 - Machine-readable `domains.json` with CORS enabled
