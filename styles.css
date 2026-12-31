@@ -144,104 +144,11 @@ body {
 }
 
 .lead {
-  margin: 0 0 1.75rem;
+  margin: 0;
   max-width: 56ch;
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.6;
-}
-
-/* Inline verifier */
-.checker {
-  display: flex;
-  gap: 0.5rem;
-  max-width: 560px;
-}
-
-.checker input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.74rem 0.95rem;
-  border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.86rem;
-  outline: none;
-  transition: border-color 150ms ease;
-}
-
-.checker input:focus {
-  border-color: var(--accent);
-}
-
-.checker input::placeholder {
-  color: var(--dim);
-}
-
-.btn-verify {
-  padding: 0.74rem 1.2rem;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: var(--accent);
-  color: #12100d;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background-color 150ms ease,
-    transform 120ms var(--ease-out);
-}
-
-.btn-verify:active {
-  transform: scale(0.97);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-verify:hover {
-    background: var(--accent-hover);
-  }
-}
-
-.checker-result {
-  max-width: 560px;
-  margin-top: 0.75rem;
-  padding: 0.72rem 0.95rem;
-  border-radius: 10px;
-  font-size: 0.86rem;
-  line-height: 1.48;
-  border: 1px solid transparent;
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 180ms var(--ease-out),
-    transform 180ms var(--ease-out);
-}
-
-@starting-style {
-  .checker-result {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
-.checker-result.verified {
-  background: rgba(74, 222, 128, 0.08);
-  border-color: rgba(74, 222, 128, 0.28);
-  color: #dcfce7;
-}
-
-.checker-result.unverified {
-  background: rgba(248, 113, 113, 0.08);
-  border-color: rgba(248, 113, 113, 0.3);
-  color: #fee2e2;
-}
-
-.checker-result code {
-  font-family: var(--mono);
-  font-size: 0.82rem;
 }
 
 /* Directory groups */
@@ -528,10 +435,6 @@ body {
 @media (max-width: 640px) {
   .shell {
     padding-top: 2.5rem;
-  }
-
-  .checker {
-    flex-direction: column;
   }
 
   .row {

@@ -1,5 +1,3 @@
-let registry = null;
-
 const ICON_COPY =
   '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const ICON_CHECK =
@@ -41,43 +39,6 @@ function createRow(item, showStatus) {
       </div>
     </div>
   `;
-}
-
-function normalizeInput(raw) {
-  const trimmed = String(raw || '').trim();
-  if (!trimmed) return null;
-  const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-  try {
-    const parsed = new URL(withProto);
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
-    return {
-      host: parsed.hostname.toLowerCase().replace(/^www\./, ''),
-      pathname: parsed.pathname.toLowerCase(),
-    };
-  } catch {
-    return null;
-  }
-}
-
-function findOfficialMatch(input, data) {
-  if (!input || !input.host) return null;
-  const all = [
-    ...data.officialWebsites.map((item) => ({ ...item, kind: 'Official Website' })),
-    ...data.officialDownloads.map((item) => ({ ...item, kind: 'Official Download Mirror' })),
-    ...data.officialCommunity.map((item) => ({ ...item, kind: 'Official Community Link' })),
-  ];
-
-  return all.find((item) => {
-    const targetHost = item.host.toLowerCase().replace(/^www\./, '');
-    if (input.host !== targetHost) return false;
-    if (!item.pathPrefix) return true;
-    const prefix = item.pathPrefix.toLowerCase();
-    return (
-      input.pathname === prefix ||
-      input.pathname.startsWith(`${prefix}/`) ||
-      input.pathname.startsWith(`${prefix}-`)
-    );
-  });
 }
 
 async function pingWebsite(pill) {
@@ -147,40 +108,11 @@ function render(data) {
   checkAllWebsites();
 }
 
-function wireChecker(data) {
-  const form = document.getElementById('checker-form');
-  const input = document.getElementById('domain-input');
-  const result = document.getElementById('checker-result');
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const parsed = normalizeInput(input.value);
-    result.hidden = false;
-
-    if (!parsed) {
-      result.className = 'checker-result unverified';
-      result.innerHTML =
-        '<strong>Invalid link.</strong> Enter a domain like <code>youkata-app.github.io</code>.';
-      return;
-    }
-
-    const match = findOfficialMatch(parsed, data);
-    if (match) {
-      result.className = 'checker-result verified';
-      result.innerHTML = `<strong>Verified ${esc(match.kind)}.</strong> <code>${esc(displayTarget(match))}</code> belongs to Youkata.`;
-    } else {
-      result.className = 'checker-result unverified';
-      result.innerHTML = `<strong>Unrecognized domain.</strong> Do not download files or sign in on <code>${esc(parsed.host)}</code>.`;
-    }
-  });
-}
-
 async function init() {
   try {
     const res = await fetch('/domains.json', { cache: 'no-cache' });
-    registry = await res.json();
-    render(registry);
-    wireChecker(registry);
+    const data = await res.json();
+    render(data);
     document.getElementById('recheck-btn').addEventListener('click', checkAllWebsites);
   } catch {
     document.getElementById('websites-list').innerHTML =
